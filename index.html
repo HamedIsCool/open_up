@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Open Up — Storytelling Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="card">
+    <!-- Step 1: Explanation -->
+    <section class="step" id="step1">
+      <h1>Open Up</h1>
+      <p class="lead">
+        A simple game to help people reflect, share stories, and feel closer.
+      </p>
+      <div class="explain">
+        <div class="ex-item">
+          <span class="ex-num">1</span>
+          <div>
+            <h3>Choose a flow</h3>
+            <p>Decide how turns work (round-robin, spotlight, or chain).</p>
+          </div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-num">2</span>
+          <div>
+            <h3>Add players</h3>
+            <p>Names become tags. Add at least two to get started.</p>
+          </div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-num">3</span>
+          <div>
+            <h3>Pick topic & level</h3>
+            <p>Category and depth sit on the same page as the prompt.</p>
+          </div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-num">4</span>
+          <div>
+            <h3>Draw & share</h3>
+            <p>Answer or pass. Passing keeps the prompt and changes the responder.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row center">
+        <button id="startBtn" class="primary">Start Game</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Choose Flow -->
+    <section class="step hidden" id="step2">
+      <h2>Choose Game Flow</h2>
+      <div class="row col center">
+        <label for="flowMode">Flow</label>
+        <select id="flowMode">
+          <option value="roundRobin">Option A – Round-robin</option>
+          <option value="spotlight">Option B – Story spotlight</option>
+          <option value="chain">Option C – Build a chain</option>
+        </select>
+      </div>
+
+      <div class="flow-notes">
+        <div class="flow-card" data-flow="roundRobin">
+          <h4>Option A — Round-robin</h4>
+          <p>Everyone answers in turn. Responder rotates automatically.</p>
+        </div>
+        <div class="flow-card" data-flow="spotlight">
+          <h4>Option B — Story spotlight</h4>
+          <p>Draw a card and choose one person to answer. They can pass.</p>
+        </div>
+        <div class="flow-card" data-flow="chain">
+          <h4>Option C — Build a chain</h4>
+          <p>The responder answers, then picks who goes next.</p>
+        </div>
+      </div>
+
+      <div class="row center">
+        <button id="backTo1" class="ghost">Back</button>
+        <button id="toStep3" class="primary">Continue</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Add Players -->
+    <section class="step hidden" id="step3">
+      <h2>Add Players</h2>
+      <div class="row center">
+        <input type="text" id="playerName" placeholder="Enter player name" />
+      </div>
+
+      <!-- Tags -->
+      <div id="playerTags" class="tags"></div>
+
+      <div class="row center">
+        <button id="backTo2" class="ghost">Back</button>
+        <button id="toStep4" class="primary" disabled>Continue</button>
+        <button id="addPlayerBtn" class="ghost">Add</button>
+      </div>
+
+      <p class="hint">Tip: add at least two names. Remove a name by clicking <strong>×</strong>.</p>
+    </section>
+
+    <!-- Step 4: Play (Category + Level + Prompt on one page) -->
+    <section class="step hidden" id="step4">
+      <h2>Play</h2>
+
+      <div class="row col center">
+        <label for="category" class="centered-label">Category</label>
+        <select id="category"></select>
+      </div>
+
+      <div class="row col center">
+        <label for="depth" class="centered-label">Depth</label>
+        <select id="depth">
+          <option value="light">Level 1 — Light</option>
+          <option value="medium">Level 2 — Medium</option>
+          <option value="deep">Level 3 — Deep</option>
+        </select>
+      </div>
+
+      <!-- Responder chips -->
+      <div class="row center">
+        <div id="responderChips" class="chips"></div>
+      </div>
+
+      <div class="preview-wrap" id="promptWrap">
+        <div class="preview-card">
+          <p class="preview-title">Current Prompt</p>
+          <div class="prompt-box">
+            <p id="promptText" class="prompt-text">Press “Draw Prompt” to begin.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row center">
+        <button id="backTo3" class="ghost">Back</button>
+        <button id="drawBtn" class="primary">Draw Prompt</button>
+        <button id="answeredBtn" class="ghost" disabled>Answered → Next</button>
+        <button id="passBtn" class="ghost" disabled>Pass</button>
+      </div>
+
+      <p id="status" class="hint"></p>
+    </section>
+
+    <p id="errorBox" class="error hidden" aria-live="polite"></p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
